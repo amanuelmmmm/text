@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sidebar</title>
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+
+    <style>
+      :root {
+        --main-color: #4d40ff;
+        --transition: 0.3s ease-in-out;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f6fc;
+        color: #222;
+      }
+
+      .sidebar {
+        height: 100vh;
+        width: 50px; /* collapsed */
+        background: #fff;
+        padding: 20px 0;
+        position: fixed;
+        border-radius: 0 15px 15px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+        overflow: hidden;
+        transition: width var(--transition);
+      }
+
+      /* expand on hover */
+      .sidebar:hover {
+        width: 240px;
+        align-items: flex-start;
+      }
+
+      .profile {
+        width: 60px;
+        height: 60px;
+        background: var(--main-color);
+        color: #fff;
+        font-size: 28px;
+        border-radius: 15px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 30px;
+      }
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sidebar:hover ul {
+        align-items: flex-start;
+      }
+
+      /* Section labels always visible */
+      ul span {
+        font-size: 12px;
+        font-weight: 600;
+        color: #8f99cc;
+        margin: 15px 0 10px 0;
+        display: block;
+        text-align: center;
+        width: 100%;
+        transition: all var(--transition);
+      }
+
+      .sidebar:hover ul span {
+        text-align: left;
+        padding-left: 20px;
+      }
+
+      ul li {
+        width: 100%;
+      }
+
+      ul li a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 15px 0;
+        border-radius: 15px;
+        color: #555e8f;
+        font-weight: 500;
+        text-decoration: none;
+        font-size: 14px;
+        transition: all var(--transition);
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+      }
+      .sidebar ul li a ion-icon[name="person-outline"] {
+        font-size: 208px; /* bigger size just for this one */
+      }
+      /* expand layout on hover */
+      .sidebar:hover ul li a {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 15px 20px;
+        text-align: left;
+      }
+
+      ul li a ion-icon {
+        font-size: 20px;
+        margin-bottom: 5px;
+        transition: all var(--transition);
+      }
+
+      .sidebar:hover ul li a ion-icon {
+        margin-bottom: 0;
+        margin-right: 15px;
+      }
+
+      /* labels hidden by default */
+      ul li a p {
+        margin: 0;
+        opacity: 0;
+        visibility: hidden;
+        font-size: 14px;
+        white-space: nowrap;
+        transition: all var(--transition);
+      }
+
+      /* show labels on hover */
+      .sidebar:hover ul li a p {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      ul li a:hover {
+        background-color: #ebf0fe;
+        color: var(--main-color);
+      }
+
+      /* Switch Theme */
+      .switch-theme {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        width: 100%;
+        padding: 15px 0;
+        transition: all var(--transition);
+      }
+
+      .sidebar:hover .switch-theme {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 15px;
+        padding: 15px 20px;
+      }
+
+      .switch-theme ion-icon {
+        font-size: 26px;
+        color: #555e8f;
+      }
+
+      .switch-theme p {
+        font-size: 14px;
+        font-weight: 500;
+        margin: 0;
+        color: #555e8f;
+        opacity: 0;
+        visibility: hidden;
+        transition: all var(--transition);
+      }
+
+      .sidebar:hover .switch-theme p {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .switch-theme button {
+        width: 50px;
+        height: 24px;
+        background: #ddd;
+        border: none;
+        border-radius: 50px;
+        padding: 3px;
+        cursor: pointer;
+      }
+
+      .switch-theme button .circle {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #fff;
+        transition: all var(--transition);
+      }
+
+      /* Dark mode */
+      body.dark {
+        background: #1e1e2e;
+        color: #eee;
+      }
+
+      body.dark .sidebar {
+        background: #2a2a3d;
+      }
+
+      body.dark .switch-theme ion-icon {
+        color: #eee;
+      }
+
+      body.dark ul li a {
+        color: #eee;
+      }
+
+      body.dark .switch-theme p {
+        color: #eee;
+      }
+
+      body.dark ul li a:hover {
+        background-color: #44475a;
+        color: var(--main-color);
+      }
+
+      body.dark ul span {
+        color: #bbb;
+      }
+
+      body.dark .switch-theme button {
+        background: #44475a;
+      }
+
+      body.dark .switch-theme button .circle {
+        transform: translateX(26px);
+        background: #2a2a3d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="profile">
+        <ion-icon name="person-outline"></ion-icon>
+      </div>
+
+      <ul>
+        <span>ANALYTICS</span>
+        <li>
+          <a href="">
+            <ion-icon name="home-outline"></ion-icon>
+            <p>Dashboard</p>
+          </a>
+        </li>
+        <li>
+          <a href="">
+            <ion-icon name="stats-chart-outline"></ion-icon>
+            <p>Insights</p>
+          </a>
+        </li>
+      </ul>
+
+      <ul>
+        <span>CONTENT</span>
+        <li>
+          <a href="">
+            <ion-icon name="notifications-outline"></ion-icon>
+            <p>Notifications</p>
+          </a>
+        </li>
+        <li>
+          <a href="">
+            <ion-icon name="wallet-outline"></ion-icon>
+            <p>Wallets</p>
+          </a>
+        </li>
+        <li>
+          <a href="">
+            <ion-icon name="heart-outline"></ion-icon>
+            <p>Likes</p>
+          </a>
+        </li>
+      </ul>
+
+      <ul>
+        <span>CUSTOM</span>
+        <div class="switch-theme">
+          <ion-icon name="moon-outline"></ion-icon>
+          <p id="theme-text">Darkmode</p>
+          <button id="toggle-dark"><div class="circle"></div></button>
+        </div>
+        <li>
+          <a href="">
+            <ion-icon name="log-out-outline"></ion-icon>
+            <p>Logout</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      const btn = document.getElementById("toggle-dark");
+      const themeText = document.getElementById("theme-text");
+
+      btn.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        themeText.textContent = document.body.classList.contains("dark")
+          ? "Lightmode"
+          : "Darkmode";
+      });
+    </script>
+  </body>
+</html>
